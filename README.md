@@ -113,6 +113,46 @@ For a full feature overview, please visit [the project wiki](https://github.com/
 
 ## Quickstart
 
+### One-command start (without Docker)
+
+If Docker/Vite gives you trouble, start services directly with Node/Yarn:
+
+On macOS/Linux:
+
+```bash
+./scripts/start-all.sh
+```
+
+On Windows PowerShell:
+
+```powershell
+./scripts/start-all.ps1
+```
+
+What it does:
+- Creates `.env` files from templates (if missing)
+- Installs deps with Yarn (via Corepack)
+- Runs db create/migrate and seeds demo data
+- Builds backend and storefront
+- Starts backend (http://localhost:9000) and storefront (http://localhost:8000)
+- Writes logs to `./logs` and PID files to stop later
+
+To stop both:
+
+```bash
+# macOS/Linux
+./scripts/stop-all.sh
+```
+
+```powershell
+# Windows PowerShell
+./scripts/stop-all.ps1
+```
+
+Note: Ensure PostgreSQL is running locally and that `backend/.env` points to your DB (see `backend/.env.template`).
+
+Publishable key: After the first start, login to the Admin (http://localhost:9000/app) with `admin@test.com` / `supersecret`, go to Settings → Publishable API Keys, copy the token for "Webshop", then set `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` in `storefront/.env` and restart the storefront.
+
 #### Setup Medusa project
 
 ```bash

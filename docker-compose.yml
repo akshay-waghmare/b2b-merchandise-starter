@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:13-alpine
+    container_name: medusa-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_PASSWORD: medusa
+      POSTGRES_DB: medusa
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: medusa-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: backend-medusa:compose
+    container_name: medusa-backend
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      NODE_ENV: "development"
+      MEDUSA_CONFIG: "/app/medusa-config.js"
+      DATABASE_URL: "postgres://medusa:medusa@postgres:5432/medusa?sslmode=disable"
+      PGSSLMODE: "disable"
+      STORE_CORS: "http://localhost:8000"
+      ADMIN_CORS: "http://localhost:9000"
+      AUTH_CORS: "http://localhost:9000"
+      JWT_SECRET: "supersecret"
+      COOKIE_SECRET: "supersecret"
+      REDIS_URL: "redis://redis:6379"
+      # Optional admin bootstrap (matches u11d-com starter behavior)
+      MEDUSA_CREATE_ADMIN_USER: "true"
+      MEDUSA_ADMIN_EMAIL: admin@medusa-test.com
+      MEDUSA_ADMIN_PASSWORD: supersecret
+    ports:
+      - "9000:9000"
+
+volumes:
+  pgdata:
+  redisdata:

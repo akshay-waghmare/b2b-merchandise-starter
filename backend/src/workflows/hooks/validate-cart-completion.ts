@@ -4,6 +4,10 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils";
 import { getCartApprovalStatus } from "../../utils/get-cart-approval-status";
 import { checkSpendingLimit } from "../../utils/check-spending-limit";
 import { HttpTypes } from "@medusajs/framework/types";
+
+const approvalsEnabled = process.env.APPROVALS_ENABLED !== "false";
+const spendingLimitEnabled = process.env.SPENDING_LIMIT_ENABLED !== "false";
+
 completeCartWorkflow.hooks.validate(async ({ cart }, { container }) => {
   const query = container.resolve(ContainerRegistrationKeys.QUERY);
 
@@ -18,14 +22,15 @@ completeCartWorkflow.hooks.validate(async ({ cart }, { container }) => {
   });
 
   // Check if cart is pending approval
-  const { isPendingApproval } = getCartApprovalStatus(queryCart);
-
-  if (isPendingApproval) {
-    throw new Error("Cart is pending approval");
+  if (approvalsEnabled) {
+    const { isPendingApproval } = getCartApprovalStatus(queryCart);
+    if (isPendingApproval) {
+      throw new Error("Cart is pending approval");
+    }
   }
 
   // Check if spending limit will be exceeded
-  if (queryCart.customer_id) {
+  if (spendingLimitEnabled && queryCart.customer_id) {
     const {
       data: [customer],
     } = await query.graph({

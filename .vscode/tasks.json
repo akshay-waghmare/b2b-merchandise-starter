@@ -1,0 +1,92 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "docker compose up",
+			"type": "shell",
+			"command": "docker compose down -v ; docker compose build --no-cache ; docker compose up -d ; docker compose ps",
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "docker compose up",
+			"type": "shell",
+			"command": "docker compose down -v ; docker compose build ; docker compose up -d ; docker compose ps",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "rebuild and up compose",
+			"type": "shell",
+			"command": "docker compose down -v ; docker compose build --no-cache backend ; docker compose up -d ; docker compose logs -n 100 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "show backend logs",
+			"type": "shell",
+			"command": "docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "compose up and tail backend",
+			"type": "shell",
+			"command": "docker compose up -d ; docker compose ps ; docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "restart compose and tail logs",
+			"type": "shell",
+			"command": "docker compose down ; docker compose up -d ; docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "restart compose clean and tail backend",
+			"type": "shell",
+			"command": "docker compose down ; docker compose up -d ; docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "compose up clean + tail backend",
+			"type": "shell",
+			"command": "docker compose down ; docker compose up -d ; docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "compose up fixed + tail backend",
+			"type": "shell",
+			"command": "docker compose down ; docker compose up -d ; docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "restart backend only",
+			"type": "shell",
+			"command": "docker compose restart backend ; docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "rebuild backend with updated develop.sh",
+			"type": "shell",
+			"command": "docker compose build backend ; docker compose up -d ; docker compose logs --no-color -n 200 backend",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Stop Next server (PowerShell)",
+			"type": "shell",
+			"command": "$ErrorActionPreference='SilentlyContinue'; $ports=@(8000,8001); foreach($p in $ports){ netstat -aon | Select-String -Pattern (':'+$p+'\\b') | Select-String -Pattern 'LISTENING' | ForEach-Object{ $parts=($_.Line -split '\\s+') | Where-Object {$_ -ne ''}; $pid=$parts[-1]; if($pid -match '^\\d+$'){ try{ Stop-Process -Id $pid -Force } catch{} } } }; Get-Process | Where-Object { $_.ProcessName -match 'node|Next|npm|yarn' } | ForEach-Object { try{ $cmd=(Get-CimInstance Win32_Process -Filter \"ProcessId=$($_.Id)\").CommandLine; if($cmd -match 'next (dev|start)'){ Stop-Process -Id $_.Id -Force } } catch{} }; Write-Host 'Stopped Next servers on 8000/8001 (if any).';",
+			"problemMatcher": [],
+			"group": "none"
+		}
+	]
+}

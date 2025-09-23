@@ -1,0 +1,63 @@
+   ▲ Next.js 15.3.3
+   - Local:        http://localhost:8000
+   - Network:      http://192.168.1.9:8000
+
+ ✓ Starting...
+ ✓ Ready in 1087ms
+TypeError: fetch failed
+    at tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40138)
+    at tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41280)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929) {
+  [cause]: [AggregateError: ] { code: 'ECONNREFUSED' }
+}
+Error: A valid publishable key is required to proceed with the request
+    at <unknown> (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40385)
+    at async tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40132)
+    at async tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41274)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929)
+Error: A valid publishable key is required to proceed with the request
+    at <unknown> (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40385)
+    at async tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40132)
+    at async tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41274)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929)
+Error: A valid publishable key is required to proceed with the request
+    at <unknown> (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40385)
+    at async tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40132)
+    at async tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41274)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929)
+Error: A valid publishable key is required to proceed with the request
+    at <unknown> (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40385)
+    at async tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40132)
+    at async tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41274)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929)
+Error: A valid publishable key is required to proceed with the request
+    at <unknown> (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40385)
+    at async tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40132)
+    at async tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41274)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929)
+Error: A valid publishable key is required to proceed with the request
+    at <unknown> (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40385)
+    at async tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40132)
+    at async tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41274)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929)
+Error: A valid publishable key is required to proceed with the request
+    at <unknown> (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40385)
+    at async tu (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:40132)
+    at async tp (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:41274)
+    at async handler (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:42212)
+    at async (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:37403)
+    at async ti (E:\Project\b2b-merchandise-starter\storefront\.next\server\src\middleware.js:13:33929)
